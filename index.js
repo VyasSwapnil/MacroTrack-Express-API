@@ -1,18 +1,16 @@
 const express = require('express');
 const { pool } = require('./db');
+const userRoutes = require('./routers/userRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Test the database connection
-pool.connect((err, client, release) => {
-  if (err) {
-    console.error('Error acquiring client', err.stack);
-  } else {
-    console.log('Successfully connected to PostgreSQL database');
-  }
-  if (client) release();
-});
+// Middleware to parse incoming JSON payloads
+app.use(express.json());
+
+// Mount the user routes
+// Any route in userRoutes.js will automatically be prefixed with /api/users
+app.use('/api/users', userRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
