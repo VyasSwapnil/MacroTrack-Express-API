@@ -1,5 +1,6 @@
 const express = require('express');
 const userController = require('../controllers/userController');
+const { validateWeightInput } = require('../validators/userValidator');
 
 const router = express.Router();
 
@@ -10,6 +11,6 @@ router.post('/', userController.createUser);
 router.get('/', userController.getUsers);
 
 // POST: /api/users/weights
-router.post('/weights', userController.saveWeight);
+router.post('/weights', validateWeightInput, userController.saveWeight);
 
 module.exports = router;

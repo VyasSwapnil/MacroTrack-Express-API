@@ -1,4 +1,5 @@
 const userRepository = require('../repositories/userRepository');
+const { validationResult } = require('express-validator');
 
 const createUser = async (req, res) => {
   const { name } = req.body;
@@ -16,11 +17,11 @@ const getUsers = async (req, res) => {
 };
 
 const saveWeight = async (req, res) => {
-  const { user_id, weight_kg, logged_on } = req.body;
-  
-  if (!user_id || !weight_kg || !logged_on) {
-    return res.status(400).json({ error: 'user_id, weight_kg, and logged_on are required' });
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
   }
+  const { user_id, weight_kg, logged_on } = req.body;
   const newWeight = await userRepository.upsertUserWeight(user_id, weight_kg, logged_on);
   res.status(201).json(newWeight);
 };
