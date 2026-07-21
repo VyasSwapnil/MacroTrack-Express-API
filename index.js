@@ -1,9 +1,12 @@
 const express = require('express');
-const { pool } = require('./db');
+const connectDB = require('./db');
 const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Initialize the MongoDB connection
+connectDB();
 
 // Middleware to parse incoming JSON payloads
 app.use(express.json());
