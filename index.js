@@ -12,6 +12,15 @@ app.use(express.json());
 // Any route in userRoutes.js will automatically be prefixed with /api/users
 app.use('/api/users', userRoutes);
 
+// GLOBAL ERROR HANDLER
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    error: err.message || "Internal server error",
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
